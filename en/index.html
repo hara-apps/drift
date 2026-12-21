@@ -3,13 +3,16 @@
 <head>
   <base href="../">
   <meta charset="utf-8">
+  <meta name="drift-version" content="drift-79ddbbc852fe">
+  <meta name="drift-build" content="059">
+  <link rel="license" href="/NOTICES-059.txt">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <!-- ПОЛИТИКА СТРАНИЦЫ (ТЗ Ren 15.11, п.2.3). Скрипты: свои файлы и один файл Telegram для Mini App
        (src/main.js грузит его только внутри Telegram). Сеть: свои файлы, ящик rtc.harma.cc и
        петля 127.0.0.1 (приборы на стенде ведут канал в локальный ящик ?api=; до чужого сервера по
        петле не дойти). Стили inline разрешены: их пишет сама игра (innerHTML панелей). Сторож и
        проверка в chromium и webkit: tools/csp_check.mjs. frame-ancestors в метатеге не работает. -->
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://telegram.org/js/telegram-web-app.js; connect-src 'self' https://rtc.harma.cc https://net.harma.cc wss://net.harma.cc http://127.0.0.1:* ws://127.0.0.1:*; img-src 'self' data: blob:; media-src 'self' data: blob:; style-src 'self' 'unsafe-inline'; font-src 'self' data:; worker-src 'self' blob:; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-3SuJwtywXsrLC8Bh2jC1878+noVK4J97UazHCJ2f6m8=' 'sha256-h0IgMaKMqVzCm9BKxtmMiNNP054hlhXAOgy3aR7fqmU=' https://telegram.org/js/telegram-web-app.js; connect-src 'self' data: blob: https://rtc.harma.cc https://net.harma.cc wss://net.harma.cc http://127.0.0.1:* ws://127.0.0.1:*; img-src 'self' data: blob:; media-src 'self' data: blob:; style-src 'self' 'unsafe-inline'; font-src 'self' data:; worker-src 'self' blob:; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
   <title>DRIFT. Veresk-9 · A Harma Story</title>
   <!-- карточка ссылки для Telegram и X: строки подставляет сборка из src/episodes/veresk9/strings.js (vite.config.js) -->
   <meta name="description" content="Veresk-9 is officially dead. Where are its five crew members? Help Harma silence three beacons in DRIFT, a first-person sci-fi horror game for your browser.">
@@ -45,8 +48,7 @@
       color: #cfe2ff; background: rgba(4, 8, 12, .55); border-radius: 4px; pointer-events: none; white-space: nowrap; }
     #err[hidden], #fps[hidden], #hint[hidden] { display: none; }
   </style>
-  <script type="module" crossorigin src="./assets/index-DJAhC-wt.js"></script>
-  <link rel="modulepreload" crossorigin href="./assets/operator-CYQLS-fM.js">
+  <script type="module" crossorigin src="/assets/drift059-79ddbbc852fe0e8e.js" integrity="sha256-ed27yFL+Do5ZMWNCCrKY1qJE5wXTjv+cxtfbjHCBx5o="></script>
   <link rel="manifest" href="en/manifest.webmanifest">
   <link rel="apple-touch-icon" href="icon-180.png">
   <meta name="theme-color" content="#000000">
@@ -58,5 +60,59 @@
 <body>
   <div id="fps" hidden>FPS …</div>
   <div id="err" hidden></div>
+<script>// ПРОБА ПОЛА БРАУЗЕРА (iOS / Safari 16.4): этот файл НАРОЧНО написан синтаксисом пола — статический блок класса и
+// lookbehind в регулярке (оба появились в Safari 16.4). Движок ниже пола его не разберёт, флаг не встанет, и
+// old_gate.js (следующий классический скрипт) покажет честный отказ.
+// Почему файлом, а не new Function в old_gate.js: политика страницы (script-src 'self', без 'unsafe-eval') запрещает
+// eval и new Function — живая проба 06.12 показала экран отказа на НОВЫХ Chromium и WebKit. Файл со своего адреса
+// политика пускает. Сторож — tests/test_drift_oldgate.py (dog06: синтаксис здесь — именно пола, не ниже и не выше).
+class DriftFloorProbe {
+  static {
+    window.__driftFloorOk = /(?<=a)b/.test('ab');
+  }
+}
+</script>
+<script>// ЧЕСТНЫЙ ОТКАЗ НА БРАУЗЕРЕ НИЖЕ ПОЛА (решение Рена 06.12; пол iOS / Safari 16.4 — vite.config.js BUILD_TARGET).
+//
+// Зачем отдельным файлом: главный бандл собран под Safari 16.4, и на движке ниже он НЕ РАЗБИРАЕТСЯ — модуль молча не
+// исполняется, игрок видит белую (здесь чёрную) страницу без единого слова. Этот файл — классический скрипт, он грузится
+// РАНЬШЕ модуля и написан на старом синтаксисе (сторож tests/test_drift_oldgate.py: не новее ES2017; держим ES5).
+//
+// Проверяем сам синтаксис пола, а не строку агента: перед этим файлом грузится floor_probe.js, написанный
+// синтаксисом пола (статический блок класса и lookbehind — Safari 16.4); разобрался он — стоит флаг
+// window.__driftFloorOk. НЕ new Function: политика страницы запрещает eval (живая проба 06.12: с new Function экран
+// отказа вставал на НОВЫХ браузерах). Подсадка ?mut=oldgate показывает экран на новом браузере (проверка вида и того,
+// что игра после него не стартует: src/main.js смотрит window.__driftTooOld).
+(function () {
+  var forced = /[?&]mut=[^&]*oldgate/.test(window.location.search);
+  var ok = window.__driftFloorOk === true;
+  if (ok && !forced) return;
+  window.__driftTooOld = true;
+  var root = document.documentElement;
+  root.setAttribute('data-drift', 'old');
+  root.setAttribute('data-drift-old', forced ? 'forced' : 'syntax');
+  var en = (root.getAttribute('lang') || '').indexOf('en') === 0;
+  var title = en ? 'This browser is too old for DRIFT' : 'Браузер слишком старый для ДРЕЙФА';
+  var text = en
+    ? 'The game needs iOS 16.4 / Safari 16.4 or newer (or a current Chrome, Firefox or Edge). In Telegram on iPhone the game runs in the system browser, so update iOS — or open the game in another browser.'
+    : 'Игре нужен iOS 16.4 / Safari 16.4 или новее (или свежий Chrome, Firefox, Edge). В Telegram на iPhone игра идёт во встроенном браузере системы — обновите iOS или откройте игру в другом браузере.';
+  var box = document.createElement('div');
+  box.id = 'drift-old';
+  box.setAttribute('role', 'alert');
+  box.style.cssText = 'position:fixed;inset:0;top:0;left:0;right:0;bottom:0;display:flex;align-items:center;justify-content:center;' +
+    'background:#000;color:#e8e8e8;font:16px/1.45 system-ui,-apple-system,sans-serif;padding:24px;text-align:center;z-index:99999';
+  var inner = document.createElement('div');
+  inner.style.maxWidth = '34em';
+  var h = document.createElement('div');
+  h.style.cssText = 'font-size:20px;font-weight:600;margin-bottom:12px;color:#fff';
+  h.textContent = title;
+  var p = document.createElement('div');
+  p.textContent = text;
+  inner.appendChild(h);
+  inner.appendChild(p);
+  box.appendChild(inner);
+  (document.body || root).appendChild(box);
+})();
+</script>
 </body>
 </html>
