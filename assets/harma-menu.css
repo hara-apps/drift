@@ -1,0 +1,25 @@
+#harma-links[hidden],#harma-links:lang(ru) [lang=en],#harma-links:lang(en) [lang=ru]{display:none}
+#ui #harma-links{color:#a7bec9;margin:0 0 14px;touch-action:pan-y;pointer-events:auto;font:13px/1.35 system-ui,sans-serif}
+#ui #harma-links a{color:#e1edf0;text-decoration:none;cursor:pointer;box-sizing:border-box;touch-action:manipulation}
+#ui #harma-links .missions{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+#ui #harma-links .missions a{display:grid;align-content:center;gap:4px;padding:10px 11px;background:linear-gradient(112deg,#11262e,#0c161e);border:1px solid #2e4851;border-radius:5px}
+#ui #harma-links .missions b{color:#8de3dd;font:700 14px/1.2 ui-monospace,monospace;letter-spacing:.025em}
+#ui #harma-links .missions b:after{content:" ↗";color:#6e929b}
+#ui #harma-links .missions a:nth-child(2) b{color:#ffcb83}
+#ui #harma-links .missions a:last-child b{color:#bbdaff}
+#ui #harma-links .missions span{color:#b4c7cd;font-size:12px}
+#ui #harma-links .creator{display:flex;flex-wrap:wrap;align-items:center;gap:0 12px;border-bottom:1px solid #23343f;padding:4px 0}
+#ui #harma-links .creator strong{margin-right:auto;font-weight:500}
+#ui #harma-links .creator a{display:inline-flex;align-items:center;min-height:32px;color:#99cfda}
+#ui #harma-links a:is(:hover,:focus-visible){outline:1px solid #9deee9;outline-offset:1px;background:#1a333d;color:white}
+@media(max-width:600px),(max-height:490px){
+ #ui #harma-links .missions{gap:4px}
+ #ui #harma-links .missions a{min-height:44px;padding:5px;text-align:center}
+ #ui #harma-links .missions b{font-size:clamp(10px,2.7vw,13px);letter-spacing:0}
+ #ui #harma-links .missions b:after{content:none}
+ #ui #harma-links .missions span{font-size:11px}
+ #ui #harma-links .creator{font-size:12px;gap:0 10px}
+ #ui #harma-links .creator a{min-height:34px}
+}
+@media(max-width:490px){#ui #harma-links .creator strong{flex-basis:100%}#ui #harma-links .creator{justify-content:space-between}}
+@media(max-height:490px){#ui #harma-links .missions span{display:none}}
