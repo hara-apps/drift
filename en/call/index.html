@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; font-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
 <title>DRIFT CALL · Harma’s voice station — Development log</title>
 <meta name="description" content="A call aboard a space station. We want you to be able to find a friend by the window just by listening. Step closer and their voice gets clearer.">
 <meta name="author" content="Rencrypta">
@@ -13,31 +13,42 @@
 <meta property="og:title" content="DRIFT CALL · Harma’s voice station — Development log">
 <meta property="og:description" content="A call aboard a space station. We want you to be able to find a friend by the window just by listening. Step closer and their voice gets clearer.">
 <meta property="og:url" content="https://drift.harma.cc/en/call/">
-<link rel="stylesheet" href="/assets/harma-log.css" integrity="sha256-gPZ88OFZJBhBE06Zw0OCNjILPNEhuyFlleX8CKvvdkI=">
+<link rel="icon" type="image/svg+xml" href="/assets/genesis/lotus.svg">
+<meta name="theme-color" content="#1c1233">
   <link rel="stylesheet" href="/assets/harma-contact.css" integrity="sha256-ccO8YP2sM/8AEakPM6fpXF7m9bwIpoE0mYeOd9/Se3E=">
+<link rel="stylesheet" href="/assets/genesis/journal.css" integrity="sha256-eBZeJ7dnxrt0/3gg/MlYHMTYpbEzbuR4UNNQh3BPkI4=">
 </head>
 <body class="call">
 <header>
-<a class="brand" href="/en/"><i>◈</i> DRIFT</a>
-<nav class="switch"><a href="/en/call/" aria-current="page">DRIFT CALL</a><a href="/en/pilot/" >DRIFT PILOT</a><a href="https://snow.harma.cc/">HARMA SNOW ↗</a></nav>
-<nav class="languages"><a hreflang="ru" lang="ru" href="/ru/call/">RU</a><span>EN</span></nav>
+<a class="brand" href="/en/"><img src="/assets/genesis/lotus.svg" width="48" height="48" alt="">DRIFT</a>
+<nav class="switch" aria-label="Projects"><a href="/en/call/" aria-current="page">DRIFT CALL</a><a href="/en/pilot/" >DRIFT PILOT</a><a href="https://snow.harma.cc/">HARMA SNOW ↗</a></nav>
+<nav class="languages" aria-label="Language"><a hreflang="ru" lang="ru" href="/ru/call/">RU</a><span>EN</span></nav>
 </header>
-<main>
+<div class="sky"><main>
 <section class="hero">
-<div><div class="tag">Development log · Prototype</div>
-<h1>DRIFT CALL</h1><p class="lead">Harma’s voice station</p>
+<div class="intro">
+<div class="tag">Development log · Prototype</div>
+<h1>DRIFT <em>CALL</em></h1><p class="lead">Harma’s voice station</p>
 <p>A call aboard a space station. We want you to be able to find a friend by the window just by listening. Step closer and their voice gets clearer.</p>
-<a class="play" href="/en/">Play DRIFT →</a></div>
-<figure><img src="/assets/call-diagram.svg" width="600" height="385" alt="Concept diagram of a two-person call aboard the station"><figcaption>Concept diagram of a two-person call aboard the station</figcaption></figure>
-</section>
-<div class="notes">
-<section><h2><time datetime="2026-12-22">22 December 2026</time></h2><h3>How distance sounds</h3><p>We tested two simulated clients. Up close, the voice plays at full volume. At eight metres the gain drops by half. If the other person’s position goes missing, their audio falls silent. After a disconnect, your microphone stays off until you switch it on.</p></section>
-<section><h2>Up next</h2><h3>First live conversation</h3><p>Next we’ll test two devices with real microphones. Then we want to turn meetings into voyages. The crew could talk in a briefing room during the flight and take on a short mission together after landing.</p></section>
+<div class="actions">
+<a class="play" href="/en/"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 3.8q0-2 2-1l13 8.2q1.5 1 0 2L8 21.2q-2 1-2-1z"/></svg>Play DRIFT</a>
+<a class="explore" href="#voice">Voice diagram<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 4v16m-7-7 7 7 7-7"/></svg></a>
 </div>
-    <div class="harma-contact"><strong>Contact Harma</strong><div>
+</div>
+<div class="art">
+<div class="portrait">
+<img width="560" height="735" src="/assets/genesis/harma_lotus.webp" alt="Harma sitting in a lotus with a tail of fire" fetchpriority="high">
+<img width="560" height="735" src="/assets/genesis/harma_lotus_glow.webp" alt="" class="glow">
+</div>
+</div>
+</section>
+<section class="feature" id="voice" tabindex="-1"><figure><img src="/assets/call-diagram.svg" width="600" height="385" alt="Concept diagram of a two-person call aboard the station"><figcaption>Concept diagram of a two-person call aboard the station</figcaption></figure>
+<div class="entry"><div class="label"><time datetime="2026-12-22">22 December 2026</time></div><h2>How distance sounds</h2><p>We tested two simulated clients. Up close, the voice plays at full volume. At eight metres the gain drops by half. If the other person’s position goes missing, their audio falls silent. After a disconnect, your microphone stays off until you switch it on.</p></div></section>
+<section class="next"><div class="entry"><div class="label">Up next</div><h2>First live conversation</h2><p>Next we’ll test two devices with real microphones. Then we want to turn meetings into voyages. The crew could talk in a briefing room during the flight and take on a short mission together after landing.</p></div></section>
+<div class="harma-contact"><strong>Contact Harma</strong><div>
       <a href="https://t.me/harecrypta_digest_bot" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M21 3 3 10l7 3 3 7 8-17ZM10 13l5-5"/></svg><span><b>Message the Undertaker</b><small>Private · Telegram bot</small></span></a>
       <a href="https://t.me/harecrypta_chat" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h14a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-9l-5 4v-4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2ZM8 9h8m-8 4h5"/></svg><span><b>Ask the group</b><small>Public chat · Telegram</small></span></a>
     </div></div>
-</main>
-<footer><div>A game by <strong>Rencrypta</strong></div><nav><a href="https://t.me/harecrypta" target="_blank" rel="noopener noreferrer">Telegram</a><a href="https://x.com/rencrypta" target="_blank" rel="noopener noreferrer">X</a><a href="https://www.instagram.com/rencrypta/" target="_blank" rel="noopener noreferrer">Instagram</a><a href="https://www.tiktok.com/@rencrypta" target="_blank" rel="noopener noreferrer">TikTok</a></nav></footer>
+</main></div>
+<footer><div><img src="/assets/genesis/lotus.svg" width="48" height="48" alt=""><span>A game by <strong>Rencrypta</strong></span></div><nav><a href="https://t.me/harecrypta" target="_blank" rel="noopener noreferrer">Telegram</a><a href="https://x.com/rencrypta" target="_blank" rel="noopener noreferrer">X</a><a href="https://www.instagram.com/rencrypta/" target="_blank" rel="noopener noreferrer">Instagram</a><a href="https://www.tiktok.com/@rencrypta" target="_blank" rel="noopener noreferrer">TikTok</a></nav></footer>
 </body></html>
