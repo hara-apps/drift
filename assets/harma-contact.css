@@ -1,0 +1,18 @@
+/* Shared by the pause dialog and the two development journals. */
+.harma-contact{--contact:#8de3dd;font:14px/1.3 system-ui,sans-serif;color:#e1edf0;margin:13px 0 6px}
+main>.harma-contact{border-top:1px solid var(--line);margin:0;padding:24px 0 32px}
+.harma-contact>strong{display:block;color:#b9cdd5;font-size:13px;font-weight:600;letter-spacing:.02em;margin-bottom:7px}
+.harma-contact>div{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+.harma-contact a{box-sizing:border-box;min-height:48px;display:grid;align-items:center;grid-template-columns:auto minmax(0,1fr) auto;gap:10px;padding:9px 11px;background:#10232b;border:1px solid #33535e;border-radius:5px;text-decoration:none;color:#edf6fa}
+.harma-contact a+a{--contact:#bbdaff;background:#111f2e;border-color:#344b63}
+.harma-contact svg{width:21px;height:21px;color:var(--contact)}
+.harma-contact b{display:block;font:600 14px/1.25 system-ui,sans-serif}
+.harma-contact small{display:block;color:#b4c7cd;font:12px/1.35 system-ui,sans-serif;margin-top:3px}
+.harma-contact a:after{content:"↗";font-size:16px;color:var(--contact)}
+.harma-contact a:is(:hover,:focus-visible){outline:1px solid var(--contact);outline-offset:1px;background:#193340;text-decoration:none;color:white}
+@media(max-width:680px){
+ .harma-contact>div{grid-template-columns:1fr;gap:5px}
+ .harma-contact a{padding:6px 9px}
+ .harma-contact b{font-size:13px}
+ .harma-contact small{margin-top:1px}
+}
