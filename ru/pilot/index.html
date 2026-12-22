@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src 'self'; media-src 'self'; script-src 'sha256-g982KWNGYgA4n5Mg2EXx2JqqFjT05IJ+r9h2Bl+dr34='; base-uri 'none'; form-action 'none'">
 <title>DRIFT PILOT · Пилотная версия «Дрейфа» — Дневник разработки</title>
 <meta name="description" content="Первый маршрут ведёт от причала к маяку А. Прежде чем войти на станцию, Харме предстоит вскрыть люк. Где пройдёт рез, решает игрок.">
 <meta name="author" content="Rencrypta">
@@ -14,6 +14,11 @@
 <meta property="og:description" content="Первый маршрут ведёт от причала к маяку А. Прежде чем войти на станцию, Харме предстоит вскрыть люк. Где пройдёт рез, решает игрок.">
 <meta property="og:url" content="https://drift.harma.cc/ru/pilot/">
 <link rel="stylesheet" href="/assets/harma-log.css" integrity="sha256-gPZ88OFZJBhBE06Zw0OCNjILPNEhuyFlleX8CKvvdkI=">
+<link rel="stylesheet" href="/assets/pilot-film.css" integrity="sha256-dlxNpBGzfzPKgcgl8jKX+mFaDrvM9nRsFmHD5jLk0mc=">
+<script defer src="/assets/pilot-film.js" integrity="sha256-g982KWNGYgA4n5Mg2EXx2JqqFjT05IJ+r9h2Bl+dr34="></script>
+<meta property="og:image" content="https://drift.harma.cc/assets/drift-16x9.jpg">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="720">
 </head>
 <body class="pilot">
 <header>
@@ -27,10 +32,22 @@
 <h1>DRIFT PILOT</h1><p class="lead">Пилотная версия «Дрейфа»</p>
 <p>Первый маршрут ведёт от причала к маяку А. Прежде чем войти на станцию, Харме предстоит вскрыть люк. Где пройдёт рез, решает игрок.</p>
 <a class="play" href="/ru/">Играть в «Дрейф» →</a></div>
-<figure><img src="/assets/pilot-diagram.svg" width="600" height="385" alt="Замок люка причала · схема реза"><figcaption>Замок люка причала · схема реза</figcaption></figure>
+<figure class="film">
+<div class="reel">
+<video controls playsinline preload="none" aria-label="Тизер игры DRIFT · A HARMA STORY">
+  <source media="(max-width:600px) and (orientation:portrait)" src="/assets/drift-9x16.mp4" type="video/mp4">
+  <source src="/assets/drift-16x9.mp4" type="video/mp4">
+</video>
+<button type="button" hidden aria-label="Смотреть тизер DRIFT, 42 секунды">
+<picture><source media="(max-width:600px) and (orientation:portrait)" srcset="/assets/drift-9x16.jpg"><img src="/assets/drift-16x9.jpg" alt=""></picture>
+</button>
+</div>
+<figcaption><b>Тизер игры · DRIFT · 00:42</b><a href="https://x.com/Rencrypta/status/2132006783786815713" target="_blank" rel="noopener noreferrer">Пост автора в X ↗</a></figcaption>
+<details><summary>Описание ролика</summary><p>Над астероидом висит кольцо станции. На столе под лампой ещё дымится кофе. Вспыхивает шов контейнера, створки расходятся. На грузе надпись «Удачи, Харма». Вездеход уходит за гребень. В финале появляется название игры — DRIFT · A HARMA STORY.</p></details>
+</figure>
 </section>
 <div class="notes">
-<section><h2><time datetime="2026-12-22">22 декабря 2026</time></h2><h3>Где проходит рез</h3><p>В прототипе замка жёлтые метки показывают шов длиной 84 см. Ведёшь резак вдоль линии — остаётся горячий след. Уведёшь в сторону — рез остановится. Когда пластины разойдутся, откроется путь в шлюз.</p></section>
+<section><h2><time datetime="2026-12-22">22 декабря 2026</time></h2><h3>Где проходит рез</h3><p>В прототипе замка жёлтые метки показывают шов длиной 84 см. Ведёшь резак вдоль линии — остаётся горячий след. Уведёшь в сторону — рез остановится. Когда пластины разойдутся, откроется путь в шлюз.</p><figure><img src="/assets/pilot-diagram.svg" width="600" height="385" alt="Замок люка причала · схема реза"><figcaption>Замок люка причала · схема реза</figcaption></figure></section>
 <section><h2>Дальше</h2><h3>От причала к маяку</h3><p>Проверим замок на двери причала при резком свете и в тени, а управление — на телефоне. Дальше по маршруту появятся штурвал шлюза, сканер и маяк с тремя рубильниками.</p></section>
 </div>
 </main>

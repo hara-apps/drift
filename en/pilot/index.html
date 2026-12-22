@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src 'self'; media-src 'self'; script-src 'sha256-g982KWNGYgA4n5Mg2EXx2JqqFjT05IJ+r9h2Bl+dr34='; base-uri 'none'; form-action 'none'">
 <title>DRIFT PILOT · The DRIFT pilot episode — Development log</title>
 <meta name="description" content="The first route leads from the pier to Beacon A. Before Harma can board the station, she needs to cut through the hatch. You guide the cutter.">
 <meta name="author" content="Rencrypta">
@@ -14,6 +14,11 @@
 <meta property="og:description" content="The first route leads from the pier to Beacon A. Before Harma can board the station, she needs to cut through the hatch. You guide the cutter.">
 <meta property="og:url" content="https://drift.harma.cc/en/pilot/">
 <link rel="stylesheet" href="/assets/harma-log.css" integrity="sha256-gPZ88OFZJBhBE06Zw0OCNjILPNEhuyFlleX8CKvvdkI=">
+<link rel="stylesheet" href="/assets/pilot-film.css" integrity="sha256-dlxNpBGzfzPKgcgl8jKX+mFaDrvM9nRsFmHD5jLk0mc=">
+<script defer src="/assets/pilot-film.js" integrity="sha256-g982KWNGYgA4n5Mg2EXx2JqqFjT05IJ+r9h2Bl+dr34="></script>
+<meta property="og:image" content="https://drift.harma.cc/assets/drift-16x9.jpg">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="720">
 </head>
 <body class="pilot">
 <header>
@@ -27,10 +32,22 @@
 <h1>DRIFT PILOT</h1><p class="lead">The DRIFT pilot episode</p>
 <p>The first route leads from the pier to Beacon A. Before Harma can board the station, she needs to cut through the hatch. You guide the cutter.</p>
 <a class="play" href="/en/">Play DRIFT →</a></div>
-<figure><img src="/assets/pilot-diagram.svg" width="600" height="385" alt="Pier hatch latch · cutting diagram"><figcaption>Pier hatch latch · cutting diagram</figcaption></figure>
+<figure class="film">
+<div class="reel">
+<video controls playsinline preload="none" aria-label="Game teaser DRIFT · A HARMA STORY">
+  <source media="(max-width:600px) and (orientation:portrait)" src="/assets/drift-9x16.mp4" type="video/mp4">
+  <source src="/assets/drift-16x9.mp4" type="video/mp4">
+</video>
+<button type="button" hidden aria-label="Play DRIFT teaser, 42 seconds">
+<picture><source media="(max-width:600px) and (orientation:portrait)" srcset="/assets/drift-9x16.jpg"><img src="/assets/drift-16x9.jpg" alt=""></picture>
+</button>
+</div>
+<figcaption><b>Game teaser · DRIFT · 00:42</b><a href="https://x.com/Rencrypta/status/2132006783786815713" target="_blank" rel="noopener noreferrer">Creator’s post on X ↗</a></figcaption>
+<details><summary>Video description</summary><p>A station ring hangs above an asteroid. Coffee still steams under a desk lamp. A seam flares and a container opens. A label reads “Good luck, Harma.” A rover crosses the ridge. The title appears — DRIFT · A HARMA STORY.</p></details>
+</figure>
 </section>
 <div class="notes">
-<section><h2><time datetime="2026-12-22">22 December 2026</time></h2><h3>Following the seam</h3><p>On our prototype latch, yellow marks frame an 84 cm seam. Guide the cutter along it to leave a glowing trail. Drift off the line and the cut stops. Once the plates slide apart, the route to the airlock opens.</p></section>
+<section><h2><time datetime="2026-12-22">22 December 2026</time></h2><h3>Following the seam</h3><p>On our prototype latch, yellow marks frame an 84 cm seam. Guide the cutter along it to leave a glowing trail. Drift off the line and the cut stops. Once the plates slide apart, the route to the airlock opens.</p><figure><img src="/assets/pilot-diagram.svg" width="600" height="385" alt="Pier hatch latch · cutting diagram"><figcaption>Pier hatch latch · cutting diagram</figcaption></figure></section>
 <section><h2>Up next</h2><h3>From the pier to the beacon</h3><p>We’ll test the latch on the pier door in direct sunlight and shadow, then check the controls on a phone. Further along the route come the airlock wheel, a scanner and a beacon with three switches.</p></section>
 </div>
 </main>
